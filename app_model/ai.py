@@ -11,7 +11,10 @@ AI_SETTINGS = {
 
 
 def make_client():
-    api_key = st.secrets.get("GROQ_API_KEY")
+    try:
+        api_key = st.secrets.get("GROQ_API_KEY")
+    except (FileNotFoundError, KeyError):
+        return None
 
     if not api_key:
         return None

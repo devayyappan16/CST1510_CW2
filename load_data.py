@@ -1,3 +1,4 @@
+
 import pandas as pd
 from pathlib import Path
 from app_model.db import get_connection
@@ -10,10 +11,16 @@ def load_data():
         print("CSV file not found!")
         return
 
-    df = pd.read_csv(CSV_FILE)
-
     with get_connection() as conn:
-        conn.execute("DELETE FROM records")
+        count = conn.execute(
+            "SELECT COUNT(*) FROM records"
+        ).fetchone()[0]
+
+        if count > 0:
+            print("Records already exist. Skipping import.")
+            return
+
+        df = pd.read_csv(CSV_FILE)
 
         df.to_sql(
             "records",

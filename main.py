@@ -1,3 +1,5 @@
+from app_model.schema import create_tables
+from load_data import load_data
 import streamlit as st
 
 from app_model.users import login_user, register_user
@@ -8,7 +10,8 @@ st.set_page_config(
     page_icon="🦠",
     layout="wide"
 )
-
+create_tables()
+load_data()
 init_session()
 
 st.title("COVID-19 Data Application")
